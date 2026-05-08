@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>地域バイヤーズ運用アプリ｜JTB × Edutex</title>
+  <link rel="stylesheet" href="assets/app.css" />
+  <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
+</head>
+<body>
+<header class="hero">
+  <div>
+    <p class="eyebrow">JTB × Edutex / 三越伊勢丹提案 PoC → 運用版プロトタイプ</p>
+    <h1>地域バイヤーズ運用アプリ</h1>
+    <p class="lead">生徒のヒアリング、生産者の商品登録、外部EC接続、QR販売、発送確認、責任分界チェックを1画面で迷わず進めるためのGitHub Pages対応アプリ。</p>
+    <div class="badges"><span>かんたん入力</span><span>外部EC接続</span><span>販売責任は生産者</span><span>QR販売POP</span><span>発送共有</span></div>
+  </div>
+  <div class="hero-card">
+    <strong>このアプリの安全設計</strong>
+    <p>本アプリは「商品紹介・登録支援・進捗共有」。正式注文、決済、返品、配送、食品表示、品質責任は各生産者または生産者ECに帰属します。</p>
+  </div>
+</header>
+
+<nav class="rolebar">
+  <button data-role="student" class="role active">生徒モード</button>
+  <button data-role="producer" class="role">生産者モード</button>
+  <button data-role="staff" class="role">事務局モード</button>
+</nav>
+
+<nav class="tabs" aria-label="主要機能">
+  <button class="tab active" data-view="home">ホーム</button>
+  <button class="tab" data-view="manuals">使い方マニュアル</button>
+  <button class="tab" data-view="wizard">かんたん登録</button>
+  <button class="tab" data-view="interviews">ヒアリング共有</button>
+  <button class="tab" data-view="products">商品・EC接続</button>
+  <button class="tab" data-view="sales">QR販売・関心ログ</button>
+  <button class="tab" data-view="shipping">受注・発送確認</button>
+  <button class="tab" data-view="admin">管理・出力</button>
+</nav>
+
+<main>
+  <section id="home" class="view active">
+    <div class="stats grid4">
+      <article><span id="sInterviews">0</span><p>ヒアリング</p></article>
+      <article><span id="sProducts">0</span><p>商品候補</p></article>
+      <article><span id="sApproved">0</span><p>販売準備OK</p></article>
+      <article><span id="sOrders">0</span><p>受注・関心ログ</p></article>
+    </div>
+    <section class="panel">
+      <h2>今日やること</h2>
+      <div id="todayTasks" class="task-list"></div>
+    </section>
+    <section class="panel">
+      <h2>運用の流れ</h2>
+      <ol class="flow">
+        <li><b>生徒が聞く</b><span>商品ストーリー、販売制約、発送条件をヒアリング</span></li>
+        <li><b>生産者が確認する</b><span>価格、表示、外部EC URL、返品・発送条件を登録</span></li>
+        <li><b>事務局が承認する</b><span>危険表現、食品表示、責任分界を確認</span></li>
+        <li><b>店頭でQR販売する</b><span>生徒が接客し、注文は生産者ECへ送客</span></li>
+        <li><b>成果を返す</b><span>関心数、注文数、顧客コメント、発送状況を共有</span></li>
+      </ol>
+    </section>
+  </section>
+
+
+
+  <section id="manuals" class="view">
+    <section class="panel manual-hero">
+      <div>
+        <p class="eyebrow dark">イラストでわかる操作ガイド</p>
+        <h2>使い方マニュアル</h2>
+        <p class="note">生徒用と生産者用を切り替えて表示できます。店頭説明会・事前授業・生産者説明会で、そのまま投影できる構成です。</p>
+        <div class="manual-selector" role="tablist" aria-label="マニュアル選択">
+          <button class="manual-tab active" data-manual="studentManual">生徒用マニュアル</button>
+          <button class="manual-tab" data-manual="producerManual">生産者用マニュアル</button>
+          <button class="manual-tab print" onclick="window.print()">表示中のマニュアルを印刷</button>
+        </div>
+      </div>
+      <div class="manual-cover-illust" aria-hidden="true">
+        <div class="illust-phone"><span></span><b>QR</b></div>
+        <div class="illust-person student">🎓</div>
+        <div class="illust-person producer">🌾</div>
+        <div class="illust-card">商品<br>ストーリー</div>
+      </div>
+    </section>
+
+    <section id="studentManual" class="manual-page active">
+      <div class="manual-title"><span class="manual-icon">🎓</span><div><h2>生徒用マニュアル</h2><p>生産者に聞く → アプリに入れる → 店頭で伝える → 成果を見る、の4ステップです。</p></div></div>
+      <div class="manual-steps">
+        <article class="manual-step-card"><div class="mini-illust interview">🗣️</div><h3>1. 生産者にヒアリング</h3><p>「なぜ作っているか」「誰に届けたいか」「保存・発送で困ること」を聞きます。聞いた内容はメモではなく、あとで使える言葉にします。</p><ul><li>作り手の想い</li><li>地域らしさ</li><li>お客様に伝える一言</li></ul></article>
+        <article class="manual-step-card"><div class="mini-illust input">⌨️</div><h3>2. かんたん登録に入力</h3><p>上の「かんたん登録」から、質問に答える形で入力します。分からない欄は空欄にせず、生産者に確認してから入れます。</p><ul><li>商品名・価格</li><li>カテゴリ・温度帯</li><li>食品表示・返品条件</li></ul></article>
+        <article class="manual-step-card"><div class="mini-illust check">✅</div><h3>3. 危ない表現を避ける</h3><p>「必ず効く」「日本一」「三越伊勢丹が保証」などは使いません。事実、作り手の想い、食べ方・使い方を中心に伝えます。</p><ul><li>効能を言い切らない</li><li>販売者を間違えない</li><li>誇大表現を避ける</li></ul></article>
+        <article class="manual-step-card"><div class="mini-illust sales">🛍️</div><h3>4. 店頭でQRを案内</h3><p>お客様には商品を説明し、注文はQRから外部ECへ案内します。住所やカード番号は聞かず、入力も手伝いすぎないようにします。</p><ul><li>QRを見せる</li><li>注文は外部EC</li><li>個人情報は扱わない</li></ul></article>
+      </div>
+      <section class="panel manual-checklist"><h2>生徒の確認チェック</h2><div class="check-grid"><label><input type="checkbox"> 生産者名・販売者名を確認した</label><label><input type="checkbox"> 食品表示やアレルゲンは生産者に確認した</label><label><input type="checkbox"> 三越伊勢丹/JTB/Edutexが販売者と誤解される表現を使っていない</label><label><input type="checkbox"> お客様の住所・カード情報を扱わない</label></div></section>
+    </section>
+
+    <section id="producerManual" class="manual-page">
+      <div class="manual-title"><span class="manual-icon">🌾</span><div><h2>生産者用マニュアル</h2><p>商品情報を確認し、外部EC URLを登録し、受注・発送状況を共有するための手順です。</p></div></div>
+      <div class="manual-steps">
+        <article class="manual-step-card"><div class="mini-illust product">📦</div><h3>1. 商品情報を確認</h3><p>生徒が入力した内容を確認します。価格、商品名、説明文、食品表示、返品条件に誤りがないかを見ます。</p><ul><li>商品名・価格</li><li>内容量・賞味期限</li><li>保存方法・アレルゲン</li></ul></article>
+        <article class="manual-step-card"><div class="mini-illust ec">🔗</div><h3>2. 外部ECをつなぐ</h3><p>BASE、STORES、Shopify、自社サイトなどの注文ページURLを登録します。決済・正式注文は外部ECで行います。</p><ul><li>注文URLを貼る</li><li>特商法ページを整える</li><li>返品条件を明記</li></ul></article>
+        <article class="manual-step-card"><div class="mini-illust approve">📝</div><h3>3. 責任確認に同意</h3><p>販売者、品質、配送、返品対応は生産者側で担います。三越伊勢丹・JTB・Edutexは販売者ではありません。</p><ul><li>販売者は生産者</li><li>配送責任を明確化</li><li>問い合わせ先を明記</li></ul></article>
+        <article class="manual-step-card"><div class="mini-illust ship">🚚</div><h3>4. 受注・発送を共有</h3><p>外部ECで受注したら、注文番号・数量・発送ステータスだけをこのアプリに転記します。顧客住所やカード情報は入力しません。</p><ul><li>注文番号</li><li>数量</li><li>発送ステータス</li></ul></article>
+      </div>
+      <section class="panel manual-checklist"><h2>生産者の確認チェック</h2><div class="check-grid"><label><input type="checkbox"> 外部ECの注文ページが開ける</label><label><input type="checkbox"> 特商法表示・返品条件を表示している</label><label><input type="checkbox"> 食品表示・アレルゲン・賞味期限が正しい</label><label><input type="checkbox"> 発送可能数と発送目安に無理がない</label></div></section>
+    </section>
+  </section>
+
+
+  <section id="wizard" class="view">
+    <section class="panel wizard-panel">
+      <div class="wizard-head"><h2>かんたん登録ウィザード</h2><p>ITが苦手な方でも、質問に答えるだけで商品ページの原稿ができます。</p></div>
+      <div class="steps"><span class="step active">1 聞く</span><span class="step">2 商品</span><span class="step">3 EC</span><span class="step">4 確認</span></div>
+      <form id="wizardForm" class="form-grid">
+        <label>学校名<input name="school" placeholder="例：〇〇高校"></label>
+        <label>担当チーム<input name="team" placeholder="例：地域食品班"></label>
+        <label>生産者名<input name="producer" required placeholder="例：山田農園"></label>
+        <label>地域<input name="region" placeholder="例：栃木県日光市"></label>
+        <label>商品名<input name="productName" required placeholder="例：ゆずジャム"></label>
+        <label>カテゴリ<select name="category"><option>常温加工食品</option><option>菓子</option><option>調味料</option><option>茶・乾物</option><option>工芸品・雑貨</option><option>冷蔵・冷凍</option><option>生鮮品</option><option>酒類</option></select></label>
+        <label class="full">作り手の想い<textarea name="story" placeholder="なぜ作っているか、地域との関係、こだわり"></textarea></label>
+        <label class="full">お客様に伝える一言<textarea name="appeal" placeholder="例：贈り物に向く、朝食に合う、地域の香りがする"></textarea></label>
+        <label>価格（税込）<input name="price" type="number" placeholder="1200"></label>
+        <label>保存温度帯<select name="temperature"><option>常温</option><option>冷蔵</option><option>冷凍</option><option>非食品</option></select></label>
+        <label>発送目安<input name="shippingLead" placeholder="例：注文後5営業日以内"></label>
+        <label>外部EC/注文URL<input name="orderUrl" placeholder="BASE/STORES/Shopify/生産者サイトのURL"></label>
+        <label class="full">食品表示・仕様<textarea name="labelInfo" placeholder="原材料、内容量、賞味期限、保存方法、製造者、アレルゲン。非食品は素材・サイズ等"></textarea></label>
+        <label class="full">返品・問い合わせ条件<textarea name="returnPolicy" placeholder="例：食品のためお客様都合返品不可。不良品は到着後7日以内に連絡"></textarea></label>
+        <div class="checks full">
+          <label><input type="checkbox" name="ckSeller" required> 販売者は生産者であり、三越伊勢丹・JTB・Edutexではありません</label>
+          <label><input type="checkbox" name="ckDisplay" required> 特商法表示・食品表示・返品条件を生産者が確認しました</label>
+          <label><input type="checkbox" name="ckPrivacy" required> 購入者情報は外部ECで扱い、生徒は住所・カード情報を扱いません</label>
+        </div>
+        <button class="primary full" type="submit">保存して販売準備へ進む</button>
+      </form>
+      <div id="wizardMsg"></div>
+    </section>
+  </section>
+
+  <section id="interviews" class="view">
+    <section class="panel"><h2>ヒアリング共有</h2><div class="toolbar"><input id="searchInterview" placeholder="生産者・地域・学校で検索"></div><div id="interviewList" class="cards"></div></section>
+  </section>
+
+  <section id="products" class="view">
+    <section class="panel"><h2>商品・外部EC接続</h2><p class="note">注文ボタンは外部ECへ遷移します。本アプリ内では決済しません。</p><div class="toolbar"><input id="searchProduct" placeholder="商品名・生産者で検索"><button id="addDemoProduct">デモ商品を追加</button></div><div id="productList" class="cards"></div></section>
+  </section>
+
+  <section id="sales" class="view">
+    <section class="panel"><h2>QR販売・関心ログ</h2><p class="note">店頭POPとして印刷できます。QRは外部EC URLをもとに生成されます。</p><div id="salesCards" class="cards"></div></section>
+  </section>
+
+  <section id="shipping" class="view">
+    <section class="panel">
+      <h2>受注・発送確認</h2>
+      <p class="note">正式な注文番号は外部ECの情報を生産者が転記します。顧客の住所やカード情報は入力しません。</p>
+      <form id="orderForm" class="form-grid">
+        <label>商品<select name="productId" id="orderProduct"></select></label>
+        <label>外部EC注文番号<input name="orderNo" placeholder="例：BASE-12345"></label>
+        <label>数量<input name="qty" type="number" value="1"></label>
+        <label>ステータス<select name="status"><option>関心あり</option><option>受注確認待ち</option><option>生産者確認済み</option><option>発送準備中</option><option>発送済み</option><option>キャンセル/要確認</option></select></label>
+        <label class="full">共有メモ<textarea name="memo" placeholder="発送予定日、問い合わせ、学校への共有事項"></textarea></label>
+        <button class="primary full" type="submit">ログを保存</button>
+      </form>
+      <div id="orderList" class="cards mt"></div>
+    </section>
+  </section>
+
+  <section id="admin" class="view">
+    <section class="panel"><h2>リスク・責任分界チェック</h2><textarea id="riskText" placeholder="POP文言、接客トーク、商品説明を貼り付け"></textarea><button id="riskBtn" class="primary">チェックする</button><div id="riskResult"></div></section>
+    <section class="panel"><h2>データ出力・移行</h2><div class="toolbar"><button id="exportJson">JSON出力</button><button id="exportCsv">CSV出力</button><label class="filebtn">JSON読込<input type="file" id="importJson" accept="application/json"></label><button id="resetData" class="danger">初期化</button></div><p class="note">本格運用時は、Firebase/Supabase等の認証付きデータベース、管理者承認、ログ監査、法務確認を追加してください。</p></section>
+    <section class="panel"><h2>責任分界表</h2><table><thead><tr><th>項目</th><th>責任主体</th><th>アプリ上の対策</th></tr></thead><tbody><tr><td>販売者</td><td>生産者</td><td>商品カード・POPに販売者名を明記</td></tr><tr><td>決済・注文</td><td>生産者EC/外部EC</td><td>外部URLへ遷移。本アプリ内決済なし</td></tr><tr><td>食品表示</td><td>生産者</td><td>登録時の確認チェックと表示欄</td></tr><tr><td>個人情報</td><td>外部EC</td><td>住所・カード番号を入力しない設計</td></tr><tr><td>三越伊勢丹/JTB/Edutex</td><td>監修・教育運営・事務局</td><td>販売者誤認を避ける注意文を常時表示</td></tr></tbody></table></section>
+  </section>
+</main>
+<footer>© JTB × Edutex Demo / GitHub Pages対応 / 本番ECには専門家確認が必要</footer>
+<script src="assets/app.js"></script>
+</body>
+</html>
